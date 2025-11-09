@@ -1,0 +1,68 @@
+[
+    {
+        "transactionId": "THUEBOT_1762260582723_91846E38",
+        "userId": "100053515578395",
+        "package": "7",
+        "packageName": "7 ngày",
+        "amount": 6000,
+        "duration": 7,
+        "threadId": "6379856048761645",
+        "createdAt": 1762260582725,
+        "status": "pending"
+    },
+    {
+        "transactionId": "THUEBOT_1762261088262_6AC2D947",
+        "userId": "100053515578395",
+        "package": "7",
+        "packageName": "7 ngày",
+        "amount": 6000,
+        "duration": 7,
+        "threadId": "6379856048761645",
+        "createdAt": 1762261088265,
+        "status": "pending"
+    },
+    {
+        "transactionId": "THUEBOT_1762261420959_1DC1C99E",
+        "userId": "100053515578395",
+        "package": "7",
+        "packageName": "7 ngày",
+        "amount": 6000,
+        "duration": 7,
+        "threadId": "6379856048761645",
+        "createdAt": 1762261420961,
+        "status": "pending"
+    },
+    {
+        "transactionId": "THUEBOT_1762261735313_741D8972",
+        "userId": "100053515578395",
+        "package": "7",
+        "packageName": "7 ngày",
+        "amount": 6000,
+        "duration": 7,
+        "threadId": "6379856048761645",
+        "createdAt": 1762261735316,
+        "status": "pending"
+    },
+    {
+        "transactionId": "THUEBOT_1762261977350_CE12CD6E",
+        "userId": "100053515578395",
+        "package": "7",
+        "packageName": "7 ngày",
+        "amount": 6000,
+        "duration": 7,
+        "threadId": "6379856048761645",
+        "createdAt": 1762261977353,
+        "status": "completed"
+    },
+    {
+        "transactionId": "THUEBOT_1762407647058_C00DF6BF",
+        "userId": "100048033791608",
+        "package": "3",
+        "packageName": "3 tháng",
+        "amount": 65000,
+        "duration": 90,
+        "threadId": "6379856048761645",
+        "createdAt": 1762407647059,
+        "status": "expired"
+    }
+]

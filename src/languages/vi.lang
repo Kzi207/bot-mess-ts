@@ -1,0 +1,16 @@
+WELCOME=Chào mừng {user} đến với {thread}!
+GOODBYE=Tạm biệt {user}! Hẹn gặp lại!
+HELP_CATEGORY_ECONOMY=💰 Kinh tế
+HELP_CATEGORY_GAME=🎮 Trò chơi
+HELP_CATEGORY_UTILITY=🔧 Tiện ích
+HELP_CATEGORY_ADMIN=👑 Quản trị
+DAILY_COOLDOWN=Bạn đã nhận daily hôm nay rồi! Còn {time} để nhận tiếp
+DAILY_SUCCESS=Bạn đã nhận {amount} coins! Tổng: {total} coins
+WORK_SUCCESS=Bạn đã làm việc và kiếm {amount} coins! Tổng: {total} coins
+WORK_COOLDOWN=Bạn cần nghỉ ngơi! Còn {time} để làm việc tiếp
+BALANCE=Bạn có {amount} coins
+TOP_USERS=🏆 Top {limit} người giàu nhất
+NO_PERMISSION=Bạn không có quyền sử dụng lệnh này!
+COMMAND_NOT_FOUND=Lệnh không tồn tại!
+ERROR=Đã xảy ra lỗi: {error}
+

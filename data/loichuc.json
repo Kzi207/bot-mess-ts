@@ -1,0 +1,30 @@
+{
+  "6379856048761645": {
+    "threadID": "6379856048761645",
+    "enabled": true,
+    "morningEnabled": true,
+    "afternoonEnabled": true,
+    "eveningEnabled": true,
+    "morningTime": "08:00",
+    "afternoonTime": "13:00",
+    "eveningTime": "20:00",
+    "lastSent": {
+      "morning": 1762217951026,
+      "evening": 1762261143462,
+      "afternoon": 1762495204454
+    },
+    "customMessages": {
+      "morning": [
+        "9:00 Nhớ bật nút nồi cơm"
+      ],
+      "afternoon": [
+        "11:00 Đã ăn cơm trưa chưa ?",
+        "4:00 chiều rồi đi dạo phố đê"
+      ],
+      "evening": [
+        "10:00 Đã khua hãy đi lên giường và đi ngủ lẹ",
+        "10:30 Anh nhắc em đi ngủ đê ,lỳ quá"
+      ]
+    }
+  }
+}

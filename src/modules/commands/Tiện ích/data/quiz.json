@@ -1,0 +1,284 @@
+{
+  "quiz": [
+    {
+      "question": "Bộ phận nào của máy tính được gọi là 'bộ não'?",
+      "options": ["A. RAM", "B. Ổ cứng (HDD)", "C. CPU", "D. Card màn hình"],
+      "correct": "C",
+      "category": "CNTT - Phần cứng",
+      "level": "Dễ"
+    },
+    {
+      "question": "Thiết bị nào sau đây dùng để lưu trữ dữ liệu lâu dài?",
+      "options": ["A. RAM", "B. Ổ cứng HDD", "C. CPU", "D. Nguồn máy tính"],
+      "correct": "B",
+      "category": "CNTT - Phần cứng",
+      "level": "Dễ"
+    },
+    {
+      "question": "Phím tắt nào để sao chép (Copy) văn bản trong hầu hết các ứng dụng?",
+      "options": ["A. Ctrl + X", "B. Ctrl + C", "C. Ctrl + V", "D. Ctrl + Z"],
+      "correct": "B",
+      "category": "CNTT - Cơ bản",
+      "level": "Dễ"
+    },
+    {
+      "question": "Đâu là một trình duyệt web?",
+      "options": ["A. Microsoft Word", "B. Google Chrome", "C. Adobe Photoshop", "D. Windows Media Player"],
+      "correct": "B",
+      "category": "CNTT - Internet",
+      "level": "Dễ"
+    },
+    {
+      "question": "Đơn vị nào dùng để đo tốc độ xung nhịp của CPU?",
+      "options": ["A. Bit", "B. Byte", "C. Hertz (Hz)", "D. Watt"],
+      "correct": "C",
+      "category": "CNTT - Phần cứng",
+      "level": "Dễ"
+    },
+    {
+      "question": "Ai là người sáng lập tập đoàn Microsoft?",
+      "options": ["A. Steve Jobs", "B. Bill Gates", "C. Mark Zuckerberg", "D. Larry Page"],
+      "correct": "B",
+      "category": "CNTT - Lịch sử",
+      "level": "Dễ"
+    },
+    {
+      "question": "Thuật ngữ 'RAM' là viết tắt của cụm từ nào?",
+      "options": ["A. Random Access Memory", "B. Read Access Memory", "C. Rapid Access Memory", "D. Random Available Memory"],
+      "correct": "A",
+      "category": "CNTT - Phần cứng",
+      "level": "Trung bình"
+    },
+    {
+      "question": "Giao thức nào sau đây được sử dụng để gửi email?",
+      "options": ["A. POP3", "B. IMAP", "C. SMTP", "D. FTP"],
+      "correct": "C",
+      "category": "CNTT - Mạng",
+      "level": "Trung bình"
+    },
+    {
+      "question": "Hệ điều hành mã nguồn mở nào sau đây được sử dụng phổ biến nhất?",
+      "options": ["A. Windows", "B. macOS", "C. Linux", "D. Chrome OS"],
+      "correct": "C",
+      "category": "CNTT - Hệ điều hành",
+      "level": "Trung bình"
+    },
+    {
+      "question": "Ngôn ngữ lập trình nào thường được dùng để phát triển ứng dụng Android chính thức?",
+      "options": ["A. Swift", "B. Java", "C. C#", "D. Python"],
+      "correct": "B",
+      "category": "CNTT - Lập trình",
+      "level": "Trung bình"
+    },
+    {
+      "question": "Thuật ngữ 'AI' (Artificial Intelligence) được dịch sang tiếng Việt là gì?",
+      "options": ["A. Kỹ thuật số", "B. Trí tuệ nhân tạo", "C. Phân tích dữ liệu", "D. Học máy"],
+      "correct": "B",
+      "category": "CNTT - Trí tuệ nhân tạo",
+      "level": "Trung bình"
+    },
+    {
+      "question": "Đâu là một loại tấn công mạng sử dụng email giả mạo để lừa người dùng?",
+      "options": ["A. Virus", "B. Phishing", "C. DDoS", "D. Malware"],
+      "correct": "B",
+      "category": "CNTT - Bảo mật",
+      "level": "Trung bình"
+    },
+    {
+      "question": "Công ty nào phát triển hệ điều hành Windows?",
+      "options": ["A. Apple", "B. Google", "C. Microsoft", "D. IBM"],
+      "correct": "C",
+      "category": "CNTT - Công ty",
+      "level": "Dễ"
+    },
+    {
+      "question": "Đâu không phải là một hệ điều hành?",
+      "options": ["A. Ubuntu", "B. Photoshop", "C. iOS", "D. Android"],
+      "correct": "B",
+      "category": "CNTT - Hệ điều hành",
+      "level": "Trung bình"
+    },
+    {
+      "question": "Thuật ngữ 'SQL' là viết tắt của cụm từ nào?",
+      "options": ["A. Structured Query Language", "B. Simple Query Language", "C. System Query Logic", "D. Standard Question Language"],
+      "correct": "A",
+      "category": "CNTT - Cơ sở dữ liệu",
+      "level": "Trung bình"
+    },
+    {
+      "question": "Công nghệ nào cho phép chạy nhiều hệ điều hành trên một máy tính vật lý?",
+      "options": ["A. Đa nhiệm", "B. Ảo hóa (Virtualization)", "C. Đa luồng", "D. Siêu phân luồng"],
+      "correct": "B",
+      "category": "CNTT - Công nghệ",
+      "level": "Trung bình"
+    },
+    {
+      "question": "Đâu là một dịch vụ lưu trữ đám mây (Cloud Storage)?",
+      "options": ["A. Google Drive", "B. Microsoft Word", "C. Adobe Reader", "D. Windows Explorer"],
+      "correct": "A",
+      "category": "CNTT - Điện toán đám mây",
+      "level": "Trung bình"
+    },
+    {
+      "question": "Ngôn ngữ nào sau đây chủ yếu được dùng để thiết kế giao diện web?",
+      "options": ["A. Python", "B. Java", "C. HTML", "D. SQL"],
+      "correct": "C",
+      "category": "CNTT - Lập trình Web",
+      "level": "Trung bình"
+    },
+    {
+      "question": "Công nghệ 'Blockchain' ban đầu được thiết kế cho loại tiền mã hóa nào?",
+      "options": ["A. Ethereum", "B. Bitcoin", "C. Litecoin", "D. Ripple"],
+      "correct": "B",
+      "category": "CNTT - Công nghệ",
+      "level": "Khó"
+    },
+    {
+      "question": "Giao thức 'HTTPS' khác 'HTTP' ở chỗ có thêm yếu tố nào?",
+      "options": ["A. Tốc độ nhanh hơn", "B. Mã hóa và bảo mật", "C. Khả năng nén dữ liệu", "D. Hỗ trợ đa phương tiện"],
+      "correct": "B",
+      "category": "CNTT - Bảo mật & Mạng",
+      "level": "Khó"
+    },
+    {
+      "question": "Trong mạng máy tính, thiết bị nào dùng để kết nối các mạng khác nhau và định tuyến lưu lượng?",
+      "options": ["A. Hub", "B. Switch", "C. Router", "D. Repeater"],
+      "correct": "C",
+      "category": "CNTT - Mạng",
+      "level": "Khó"
+    },
+    {
+      "question": "Kiến trúc 'Von Neumann' liên quan đến điều gì trong thiết kế máy tính?",
+      "options": ["A. Thiết kế vi xử lý", "B. Mô hình lưu trữ chương trình", "C. Kiến trúc mạng máy tính", "D. Giao thức truyền thông"],
+      "correct": "B",
+      "category": "CNTT - Kiến trúc máy tính",
+      "level": "Khó"
+    },
+    {
+      "question": "Thuật ngữ 'IoT' (Internet of Things) được dịch chính xác nhất là gì?",
+      "options": ["A. Internet và Mọi thứ", "B. Mạng lưới vạn vật kết nối Internet", "C. Công nghệ thông minh", "D. Hệ thống thiết bị mạng"],
+      "correct": "B",
+      "category": "CNTT - Công nghệ",
+      "level": "Khó"
+    },
+    {
+      "question": "Hàm nào trong Excel dùng để tìm giá trị lớn nhất trong một vùng dữ liệu?",
+      "options": ["A. SUM", "B. AVERAGE", "C. MAX", "D. COUNT"],
+      "correct": "C",
+      "category": "CNTT - Ứng dụng văn phòng",
+      "level": "Trung bình"
+    },
+    {
+      "question": "Trong lập trình hướng đối tượng (OOP), 'Tính đa hình' (Polymorphism) là gì?",
+      "options": ["A. Khả năng ẩn đi thông tin chi tiết", "B. Khả năng một đối tượng có nhiều hình thái", "C. Việc kế thừa thuộc tính từ lớp cha", "D. Việc gói gọn dữ liệu và phương thức"],
+      "correct": "B",
+      "category": "CNTT - Lập trình",
+      "level": "Khó"
+    },
+    {
+      "question": "Phần mềm độc hại mã hóa dữ liệu và đòi tiền chuộc được gọi là gì?",
+      "options": ["A. Spyware", "B. Adware", "C. Ransomware", "D. Trojan"],
+      "correct": "C",
+      "category": "CNTT - Bảo mật",
+      "level": "Khó"
+    },
+    {
+      "question": "Giao thức nào sau đây được sử dụng để truyền tải file qua mạng một cách an toàn?",
+      "options": ["A. HTTP", "B. FTP", "C. SFTP", "D. SMTP"],
+      "correct": "C",
+      "category": "CNTT - Mạng",
+      "level": "Khó"
+    },
+    {
+      "question": "Ngôn ngữ lập trình C được phát triển chủ yếu để làm gì?",
+      "options": ["A. Phát triển ứng dụng web", "B. Lập trình hệ thống và phần mềm cấp thấp", "C. Phân tích dữ liệu", "D. Trí tuệ nhân tạo"],
+      "correct": "B",
+      "category": "CNTT - Lập trình",
+      "level": "Khó"
+    },
+    {
+      "question": "Trong cơ sở dữ liệu, khóa chính (Primary Key) là gì?",
+      "options": ["A. Một trường có thể để trống", "B. Một trường xác định duy nhất mỗi bản ghi", "C. Một trường liên kết đến bảng khác", "D. Một trường chứa dữ liệu văn bản dài"],
+      "correct": "B",
+      "category": "CNTT - Cơ sở dữ liệu",
+      "level": "Khó"
+    },
+    {
+      "question": "Thuật ngữ 'Big Data' thường đề cập đến điều gì?",
+      "options": ["A. Các tập dữ liệu rất lớn và phức tạp", "B. Các ổ cứng có dung lượng cao", "C. Các máy chủ kích thước lớn", "D. Các thuật toán phức tạp"],
+      "correct": "A",
+      "category": "CNTT - Dữ liệu",
+      "level": "Khó"
+    },
+    {
+      "question": "Trong mô hình OSI, tầng nào chịu trách nhiệm định tuyến và chuyển tiếp gói tin?",
+      "options": ["A. Tầng Vật lý (Physical)", "B. Tầng Mạng (Network)", "C. Tầng Giao vận (Transport)", "D. Tầng Ứng dụng (Application)"],
+      "correct": "B",
+      "category": "CNTT - Mạng",
+      "level": "Rất khó"
+    },
+    {
+      "question": "Kiến trúc 'Microservices' trái ngược với kiến trúc nào?",
+      "options": ["A. Kiến trúc Serverless", "B. Kiến trúc Nguyên khối (Monolithic)", "C. Kiến trúc Layered", "D. Kiến trúc Event-Driven"],
+      "correct": "B",
+      "category": "CNTT - Kiến trúc phần mềm",
+      "level": "Rất khó"
+    },
+    {
+      "question": "Thuật toán 'Bubble Sort' có độ phức tạp thời gian trung bình là bao nhiêu?",
+      "options": ["A. O(n)", "B. O(n log n)", "C. O(n²)", "D. O(log n)"],
+      "correct": "C",
+      "category": "CNTT - Thuật toán",
+      "level": "Rất khó"
+    },
+    {
+      "question": "Giao thức 'BGP' (Border Gateway Protocol) chủ yếu được sử dụng để làm gì?",
+      "options": ["A. Định tuyến trong mạng nội bộ", "B. Phân giải tên miền", "C. Định tuyến giữa các hệ thống tự trị trên Internet", "D. Gửi và nhận email"],
+      "correct": "C",
+      "category": "CNTT - Mạng",
+      "level": "Rất khó"
+    },
+    {
+      "question": "Trong Linux, lệnh nào dùng để thay đổi quyền (permissions) của file hoặc thư mục?",
+      "options": ["A. chmod", "B. chown", "C. sudo", "D. ls"],
+      "correct": "A",
+      "category": "CNTT - Hệ điều hành",
+      "level": "Khó"
+    },
+    {
+      "question": "Công nghệ 'NFT' (Non-Fungible Token) thường được lưu trữ trên nền tảng nào?",
+      "options": ["A. Bitcoin", "B. Ethereum", "C. Ripple", "D. Litecoin"],
+      "correct": "B",
+      "category": "CNTT - Công nghệ mới",
+      "level": "Rất khó"
+    },
+    {
+      "question": "Trong lập trình, 'Dependency Injection' là một kỹ thuật thuộc nguyên lý thiết kế nào?",
+      "options": ["A. KISS (Keep It Simple, Stupid)", "B. DRY (Don't Repeat Yourself)", "C. Inversion of Control", "D. YAGNI (You Aren't Gonna Need It)"],
+      "correct": "C",
+      "category": "CNTT - Lập trình & Design Pattern",
+      "level": "Rất khó"
+    },
+    {
+      "question": "Kiến trúc 'RISC' (Reduced Instruction Set Computer) khác với 'CISC' ở điểm chính nào?",
+      "options": ["A. Số lượng lệnh ít hơn và đơn giản hơn", "B. Tốc độ xung nhịp cao hơn", "C. Khả năng xử lý đa phương tiện tốt hơn", "D. Số lượng transistor nhiều hơn"],
+      "correct": "A",
+      "category": "CNTT - Kiến trúc máy tính",
+      "level": "Rất khó"
+    },
+    {
+      "question": "Giao thức 'QUIC' được phát triển bởi công ty nào và nhằm mục đích chính là gì?",
+      "options": ["A. Microsoft - Cải thiện bảo mật", "B. Google - Giảm độ trễ kết nối web", "C. Apple - Tối ưu cho thiết bị di động", "D. Meta - Truyền tải video"],
+      "correct": "B",
+      "category": "CNTT - Mạng & Giao thức",
+      "level": "Rất khó"
+    },
+    {
+      "question": "Trong bảo mật, kỹ thuật 'Zero-Day Exploit' khai thác điều gì?",
+      "options": ["A. Một lỗ hổng chưa được biết đến và chưa có bản vá", "B. Mật khẩu yếu của người dùng", "C. Lỗi cấu hình hệ thống", "D. Phần mềm diệt virus lỗi thời"],
+      "correct": "A",
+      "category": "CNTT - Bảo mật nâng cao",
+      "level": "Rất khó"
+    }
+  ]
+}

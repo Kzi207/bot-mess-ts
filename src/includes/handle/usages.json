@@ -1,0 +1,33 @@
+{
+  "ping": {
+    "usage": "!ping",
+    "description": "Check bot response time",
+    "category": "utility"
+  },
+  "help": {
+    "usage": "!help [category]",
+    "description": "Show available commands",
+    "category": "utility"
+  },
+  "daily": {
+    "usage": "!daily",
+    "description": "Claim daily reward",
+    "category": "economy"
+  },
+  "work": {
+    "usage": "!work",
+    "description": "Work to earn money",
+    "category": "economy"
+  },
+  "balance": {
+    "usage": "!balance [user]",
+    "description": "Check your balance",
+    "category": "economy"
+  },
+  "top": {
+    "usage": "!top",
+    "description": "Show top richest users",
+    "category": "economy"
+  }
+}
+

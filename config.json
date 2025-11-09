@@ -1,0 +1,24 @@
+{
+  "prefix": ".",
+  "admin": ["100048033791608"],
+  "appStatePath": "./appstate.json",
+  "defaultLanguage": "vi",
+  "database": {
+    "path": "./database.db"
+  },
+  "advancedProtection": true,
+  "cookieRefresh": true,
+  "autoRotateSession": true,
+  "randomUserAgent": true,
+  "geminiApiKey": "AIzaSyBu8HneT63s8lwKPKDAWQwQMc_wvg9XRAY",
+  "botName": "Khánh Mi",
+  "fca": "@dongdev/fca-unofficial",
+  "unsendReaction": "😡",
+  "sepay": {
+    "api_token": "WMBKYPC7AYILXXZROQZ5LDCQLAUIHIJZ0U1JDR1KXDLH7U3OGQFEC5O9N2HNMMOK",
+    "apiUrl": "https://my.sepay.vn/userapi/transactions/list",
+    "accountNumber": "0939042183",
+    "accountName": "LE KHANH DUY"
+  }
+}
+

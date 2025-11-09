@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+*.db
+*.db-journal
+appstate.json
+fb_dtsg_data.json
+anti.json
+.env
+temp/
+

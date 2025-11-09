@@ -1,0 +1,16 @@
+WELCOME=Welcome {user} to {thread}!
+GOODBYE=Goodbye {user}! See you again!
+HELP_CATEGORY_ECONOMY=💰 Economy
+HELP_CATEGORY_GAME=🎮 Game
+HELP_CATEGORY_UTILITY=🔧 Utility
+HELP_CATEGORY_ADMIN=👑 Admin
+DAILY_COOLDOWN=You already claimed daily today! Wait {time} to claim again
+DAILY_SUCCESS=You received {amount} coins! Total: {total} coins
+WORK_SUCCESS=You worked and earned {amount} coins! Total: {total} coins
+WORK_COOLDOWN=You need to rest! Wait {time} to work again
+BALANCE=You have {amount} coins
+TOP_USERS=🏆 Top {limit} richest users
+NO_PERMISSION=You don't have permission to use this command!
+COMMAND_NOT_FOUND=Command not found!
+ERROR=An error occurred: {error}
+
