@@ -7,7 +7,8 @@ import path from 'path';
 export function getFCALibraryName(): string {
   try {
     const configPath = path.join(process.cwd(), 'config.json');
-    const config = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
+    const raw = fs.readFileSync(configPath, 'utf-8');
+    const config = raw && raw.trim() ? JSON.parse(raw) : {};
     return config.fca || '@dongdev/fca-unofficial'; // Mặc định là @dongdev/fca-unofficial
   } catch (error) {
     console.error('Error reading FCA library name from config:', error);

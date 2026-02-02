@@ -185,5 +185,17 @@
         "createdAt": 1762407647058,
         "status": "expired",
         "qrMessageID": "mid.$gABaqcf2BKy2giPPcDmaV66IdNzLF"
+    },
+    {
+        "transactionId": "THUEBOT_1769920425747_607C1A90",
+        "userId": "100048033791608",
+        "threadId": "6379856048761645",
+        "amount": 25000,
+        "package": "1 tháng",
+        "duration": 30,
+        "content": "kzi_cfbf",
+        "createdAt": 1769920425748,
+        "status": "pending",
+        "qrMessageID": "mid.$gABaqcf2BKy2iSL_UJWcF3pwgNKrz"
     }
 ]

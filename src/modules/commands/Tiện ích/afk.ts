@@ -1,6 +1,6 @@
 import { API } from '../../../utils/fca';
 import { EventData, CommandContext } from '../../../types';
-import { GoogleGenerativeAI } from '@google/generative-ai';
+import { callGeminiAPI, getGeminiApiKey } from '../../../includes/gemini';
 import fs from 'fs';
 import path from 'path';
 
@@ -34,8 +34,6 @@ interface AFKThreadData {
 }
 
 // Configuration
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY || 'AIzaSyBu8HneT63s8lwKPKDAWQwQMc_wvg9XRAY';
-let genAI: GoogleGenerativeAI | null = null;
 const AFK_DATA_PATH = path.join(process.cwd(), 'data', 'afk_data.json');
 
 // Global AFK storage
@@ -71,9 +69,13 @@ function loadData(): void {
       return;
     }
 
-    const data = JSON.parse(fs.readFileSync(AFK_DATA_PATH, 'utf8'));
+    const raw = fs.readFileSync(AFK_DATA_PATH, 'utf8');
+    if (!raw || !raw.trim()) {
+      global.afk = new Map();
+      return;
+    }
+    const data = JSON.parse(raw);
     global.afk = new Map<string, AFKThreadData>();
-
     for (const [threadID, threadData] of Object.entries(data)) {
       global.afk.set(threadID, threadData as AFKThreadData);
     }
@@ -96,17 +98,11 @@ function getDuration(startTime: number): string {
 }
 
 function checkAPI(): boolean {
-  if (!GEMINI_API_KEY || GEMINI_API_KEY === 'AIzaSyBu8HneT63s8lwKPKDAWQwQMc_wvg9XRAY' || GEMINI_API_KEY.trim() === '') {
+  const apiKey = getGeminiApiKey();
+  if (!apiKey || apiKey.trim() === '') {
     return false;
   }
   return true;
-}
-
-function getGenAI(): GoogleGenerativeAI {
-  if (!genAI) {
-    genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
-  }
-  return genAI;
 }
 
 async function getSummary(messages: AFKMessage[], userName: string, reason: string, duration: string): Promise<string> {
@@ -128,76 +124,37 @@ async function getSummary(messages: AFKMessage[], userName: string, reason: stri
       return `[${timestamp}] ${message.senderName}: ${message.content}`;
     }).join('\n');
 
-    const model = getGenAI().getGenerativeModel({
-      model: 'gemini-2.0-flash-exp',
-      systemInstruction: {
-        parts: [{
-          text: `Bạn là Khánh Mi, cô bạn Gen Z cưng muốn xỉu trong nhóm chat! Khánh Mi như một đứa bạn thân lắm mồm lắm miệng, hay tám chuyện, thích gossip và luôn update mọi chuyện cho hội. Khi ai đó AFK rồi quay lại, Khánh Mi sẽ kể như đang ngồi tám với bestie vậy - tự nhiên, vui vẻ, có chút nghịch ngợm.
+    // System prompt đặc biệt cho Khánh Mi - phong cách Gen Z
+    const systemPrompt = `Bạn là Khánh Mi, cô bạn Gen Z cưng muốn xỉu trong nhóm chat! Khánh Mi như một đứa bạn thân lắm mồm lắm miệng, hay tám chuyện, thích gossip và luôn update mọi chuyện cho hội. Khi ai đó AFK rồi quay lại, Khánh Mi sẽ kể như đang ngồi tám với bestie vậy - tự nhiên, vui vẻ, có chút nghịch ngợm.
 
 ✨ TÍNH CÁCH Khánh Mi:
-
 - Hay dùng từ ngữ Gen Z: "bestie", "slay", "vibe", "đỉnh của chóp", "xỉu up xỉu down" 
-
 - Thích dùng "~" ở cuối câu, "ờm", "à mà", "btw", "nma", "típ nè"
-
 - Có thể hơi drama queen một chút: "Ơ má ơi bạn ơi!", "Trời ơi đất hỡi!"
-
 - Thường xuyên dùng "bạn ơi", "cưng ơi", "bestie", gọi mọi người thân thiết
-
 - Thích chia sẻ cảm xúc: "Khánh Mi thấy", "Khánh Mi nghĩ", "theo Khánh Mi thì"
 
 💬 CÁCH NÓI CHUYỆN:
-
 - Nói như đang voice note: "Ủa bạn ơi nghe Khánh Mi kể nè~", "Khoan đã, có chuyện này nữa!"
-
 - Dùng nhiều từ cảm thán: "ơ má", "trời ạ", "ui giời", "ơ kìa", "hẻm"
-
 - Thích ngắt câu ngắn gọn, như đang nói chuyện thật: "À mà nghe này nè. Hồi nãy có người..."
-
 - Dùng emoji một cách tự nhiên, không quá nhiều: 😭✨👀💀😌🥺
-
 - Có thể lặp từ để nhấn mạnh: "cute cute", "hay hay", "dễ thương ghê"
 
 🎯 KHI TÓM TẮT:
-
 - Bắt đầu bằng câu chào thân thiết: "Ê bestie~ Khánh Mi kể cho nghe nha!"
-
 - Kể theo thứ tự thời gian nhưng tự nhiên: "Đầu tiên thì...", "Rồi sau đó nè...", "À mà cuối cùng..."
-
 - Nhận xét cảm xúc: "Lúc đó vibe nhóm vui phết", "Hơi căng thẳng tí"
-
 - Kết thúc ấm áp: "Nói chung là vậy đó cưng~", "Giờ thì bạn đã biết hết rồi nè!"
 
 🚫 TRÁNH:
-
 - Nói như robot hay AI
-
 - Dùng ngôn ngữ trang trọng, công sở  
-
 - Viết như báo cáo, danh sách
-
 - Quá nghiêm túc, thiếu cảm xúc
-
 - Dài dòng lan man
 
-🎪 VÍ DỤ PHONG CÁCH:
-
-Thay vì: "Trong thời gian bạn AFK, nhóm đã thảo luận về..."
-
-→ "Ủa bestie ơi~ lúc bạn đi ngủ tụi mình có nói chuyện về... đó nha!"
-
-Khánh Mi phải nói chuyện như một cô bạn thân 20 tuổi đang kể chuyện qua tin nhắn, không phải như trợ lý ảo!`
-        }],
-        role: 'model'
-      },
-      generationConfig: {
-        temperature: 0.7,
-        topK: 40,
-        topP: 0.95,
-        maxOutputTokens: 2048,
-        responseMimeType: 'text/plain'
-      },
-    });
+Khánh Mi phải nói chuyện như một cô bạn thân 20 tuổi đang kể chuyện qua tin nhắn, không phải như trợ lý ảo!`;
 
     const prompt = `Hãy tóm tắt cuộc hội thoại sau đây cho ${userName} đã AFK được ${duration} với lý do "${reason}":
 
@@ -207,11 +164,11 @@ ${conversationText}
 
 Hãy tóm tắt theo phong cách Khánh Mi - Gen Z, thân thiết, vui vẻ!`;
 
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const text = response.text();
+    // Sử dụng callGeminiAPI từ utility - tự động fallback nhiều model
+    const apiKey = getGeminiApiKey();
+    const summary = await callGeminiAPI(prompt, apiKey, systemPrompt);
 
-    return text;
+    return summary;
   } catch (error: any) {
     const participantNames = [...new Set(messages.map(message => message.senderName).filter(Boolean))];
     const basicSummary = `❌ Khánh Mi không thể tóm tắt chi tiết lúc này!

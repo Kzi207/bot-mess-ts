@@ -35,56 +35,61 @@ class ReplyHandlerRegistry {
     // List of known handler modules to load (using absolute paths from process.cwd)
     const handlerModules = [
       // Core handlers (higher priority)
-      { 
-        path: path.join(process.cwd(), 'src/includes/handle/handlesu'), 
-        handlerName: 'handleSuReply', 
-        priority: 30 
+      {
+        path: path.join(process.cwd(), 'src/includes/handle/handlesu'),
+        handlerName: 'handleSuReply',
+        priority: 30
       },
-      
+
       // Game commands
-      { 
-        path: path.join(process.cwd(), 'src/modules/commands/Game/doanso'), 
-        handlerName: 'handleDoansoReply', 
-        priority: 50 
+      {
+        path: path.join(process.cwd(), 'src/modules/commands/Game/doanso'),
+        handlerName: 'handleDoansoReply',
+        priority: 50
       },
-      { 
-        path: path.join(process.cwd(), 'src/modules/commands/Game/dovui'), 
-        handlerName: 'handleDovuiReply', 
-        priority: 50 
+      {
+        path: path.join(process.cwd(), 'src/modules/commands/Game/dovui'),
+        handlerName: 'handleDovuiReply',
+        priority: 50
       },
-      { 
-        path: path.join(process.cwd(), 'src/modules/commands/Game/quiz'), 
-        handlerName: 'handleQuizReply', 
-        priority: 50 
+      {
+        path: path.join(process.cwd(), 'src/modules/commands/Game/quiz'),
+        handlerName: 'handleQuizReply',
+        priority: 50
       },
-      { 
-        path: path.join(process.cwd(), 'src/modules/commands/Game/dhbc'), 
-        handlerName: 'handleDhbcReply', 
-        priority: 50 
+      {
+        path: path.join(process.cwd(), 'src/modules/commands/Game/dhbc'),
+        handlerName: 'handleDhbcReply',
+        priority: 50
       },
-      
+
       // Admin commands
-      { 
-        path: path.join(process.cwd(), 'src/modules/commands/Admin/thuebot'), 
-        handlerName: 'handleThuebotReply', 
-        priority: 80 
+      {
+        path: path.join(process.cwd(), 'src/modules/commands/Admin/ban'),
+        handlerName: 'handleBanReply',
+        priority: 80
       },
-      
+      {
+        path: path.join(process.cwd(), 'src/modules/commands/Admin/thuebot'),
+        handlerName: 'handleThuebotReply',
+        priority: 80
+      },
+
       // Utility commands
-      { 
-        path: path.join(process.cwd(), 'src/modules/commands/Tiện ích/spt'), 
-        handlerName: 'handleSptReply', 
-        priority: 100 
+      {
+        path: path.join(process.cwd(), 'src/modules/commands/Tiện ích/spt'),
+        handlerName: 'handleSptReply',
+        priority: 100
       },
-      { 
-        path: path.join(process.cwd(), 'src/modules/commands/Tiện ích/scl'), 
-        handlerName: 'handleSclReply', 
-        priority: 100 
+      {
+        path: path.join(process.cwd(), 'src/modules/commands/Tiện ích/scl'),
+        handlerName: 'handleSclReply',
+        priority: 100
       },
-      { 
-        path: path.join(process.cwd(), 'src/modules/commands/Tiện ích/ytb'), 
-        handlerName: 'handleYtbReply', 
-        priority: 100 
+      {
+        path: path.join(process.cwd(), 'src/modules/commands/Tiện ích/ytb'),
+        handlerName: 'handleYtbReply',
+        priority: 100
       },
     ];
 
@@ -95,7 +100,7 @@ class ReplyHandlerRegistry {
         // eslint-disable-next-line @typescript-eslint/no-require-imports
         const module = require(moduleConfig.path);
         const handler = module[moduleConfig.handlerName] as ReplyHandler;
-        
+
         if (handler && typeof handler === 'function') {
           this.register(handler, moduleConfig.path, moduleConfig.priority);
           Logger.debug(`Registered reply handler: ${moduleConfig.handlerName} from ${moduleConfig.path}`);
@@ -116,37 +121,37 @@ class ReplyHandlerRegistry {
    */
   private async scanForHandlers(): Promise<void> {
     const commandsDir = path.join(process.cwd(), 'src/modules/commands');
-    
+
     if (!fs.existsSync(commandsDir)) {
       return;
     }
 
     const categories = fs.readdirSync(commandsDir);
-    
+
     for (const category of categories) {
       const categoryPath = path.join(commandsDir, category);
       const stat = fs.statSync(categoryPath);
-      
+
       if (!stat.isDirectory()) continue;
 
       const files = fs.readdirSync(categoryPath);
-      
+
       for (const file of files) {
         if (!file.endsWith('.ts') && !file.endsWith('.js')) continue;
-        
+
         // Skip if already registered
         if (this.handlers.some(h => h.modulePath.includes(file))) continue;
-        
+
         try {
           // Try to require the module (for CommonJS compatibility)
           const fullPath = path.join(categoryPath, file);
           // eslint-disable-next-line @typescript-eslint/no-require-imports
           const module = require(fullPath);
-          
+
           // Check for common handler patterns
           const handlerNames = Object.keys(module).filter((key: string) => {
             return (
-              key.includes('Reply') && 
+              key.includes('Reply') &&
               typeof module[key] === 'function' &&
               key !== 'handleReply'
             );
@@ -159,7 +164,7 @@ class ReplyHandlerRegistry {
               let priority = 100;
               if (category.includes('Game')) priority = 50;
               if (category.includes('Admin')) priority = 80;
-              
+
               this.register(handler, fullPath, priority);
               Logger.debug(`Auto-registered reply handler: ${handlerName} from ${fullPath}`);
             }

@@ -36,7 +36,16 @@ let questionsByLevel: {
 function loadQuizQuestions(): void {
   try {
     const quizPath = path.join(process.cwd(), 'src/modules/commands/Tiện ích/data/quiz.json');
-    const data = JSON.parse(fs.readFileSync(quizPath, 'utf-8')) as QuizData;
+    if (!fs.existsSync(quizPath)) {
+      quizQuestions = [];
+      return;
+    }
+    const raw = fs.readFileSync(quizPath, 'utf-8');
+    if (!raw || !raw.trim()) {
+      quizQuestions = [];
+      return;
+    }
+    const data = JSON.parse(raw) as QuizData;
     quizQuestions = data.quiz || [];
     
     // Phân loại câu hỏi theo level

@@ -153,7 +153,9 @@ export function getGeminiApiKey(): string {
     const fs = require('fs');
     const path = require('path');
     const configPath = path.join(process.cwd(), 'config.json');
-    const config = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
+    if (!fs.existsSync(configPath)) return process.env.GEMINI_API_KEY || '';
+    const raw = fs.readFileSync(configPath, 'utf-8');
+    const config = raw && raw.trim() ? JSON.parse(raw) : {};
     return config.geminiApiKey || process.env.GEMINI_API_KEY || '';
   } catch (error: any) {
     Logger.error(`Error reading Gemini API key: ${error.message}`);

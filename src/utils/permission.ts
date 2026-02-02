@@ -17,7 +17,8 @@ export enum PermissionLevel {
 function getAdminList(): string[] {
   try {
     const configPath = path.join(process.cwd(), 'config.json');
-    const config = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
+    const raw = fs.readFileSync(configPath, 'utf-8');
+    const config = raw && raw.trim() ? JSON.parse(raw) : {};
     // Lấy từ field "admin" trong config.json
     return config.admin || [];
   } catch (error) {

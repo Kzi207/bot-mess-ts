@@ -1,15 +1,15 @@
+
 import Database from 'better-sqlite3';
-import path from 'path';
-import { Logger } from '../../utils';
 import { User, Thread, Currency } from './models';
+
 
 export class DatabaseManager {
   public db: Database.Database;
 
   constructor(dbPath: string = './database.db') {
     this.db = new Database(dbPath);
+    console.log('Database initialized');
     this.init();
-    Logger.success('Database initialized');
   }
 
   private init(): void {
@@ -354,11 +354,45 @@ export class DatabaseManager {
   }
 
   private deserializeThread(row: any): Thread {
+    // Parse settings with fallback
+    let settings;
+    try {
+      settings = row.settings && row.settings.trim()
+        ? JSON.parse(row.settings)
+        : {
+          welcome: true,
+          goodbye: true,
+          autoReply: false,
+          prefix: '!',
+          bannedUsers: [],
+          mutedUsers: []
+        };
+    } catch (e) {
+      settings = {
+        welcome: true,
+        goodbye: true,
+        autoReply: false,
+        prefix: '!',
+        bannedUsers: [],
+        mutedUsers: []
+      };
+    }
+
+    // Parse members with fallback
+    let members;
+    try {
+      members = row.members && row.members.trim()
+        ? JSON.parse(row.members)
+        : [];
+    } catch (e) {
+      members = [];
+    }
+
     return {
       id: row.id,
       name: row.name,
-      settings: JSON.parse(row.settings),
-      members: JSON.parse(row.members),
+      settings,
+      members,
       createdAt: row.createdAt,
       updatedAt: row.updatedAt
     };

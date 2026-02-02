@@ -5,7 +5,15 @@ import { Logger } from './log';
 export class Utils {
   static loadJSON<T>(filePath: string): T {
     try {
+      if (!fs.existsSync(filePath)) {
+        Logger.error(`File not found: ${filePath}`);
+        return {} as T;
+      }
       const data = fs.readFileSync(filePath, 'utf-8');
+      if (!data || !data.trim()) {
+        Logger.error(`File is empty: ${filePath}`);
+        return {} as T;
+      }
       return JSON.parse(data) as T;
     } catch (error) {
       Logger.error(`Failed to load JSON from ${filePath}: ${error}`);

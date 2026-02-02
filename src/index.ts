@@ -12,9 +12,17 @@ console.log(chalk.cyan('╚═════════════════�
 
 async function start() {
   // Load config
-  const config: Config = JSON.parse(
-    fs.readFileSync(path.join(process.cwd(), 'config.json'), 'utf-8')
-  );
+  const configPath = path.join(process.cwd(), 'config.json');
+  if (!fs.existsSync(configPath)) {
+    console.error(`${chalk.red('✕')} config.json not found!`);
+    process.exit(1);
+  }
+  const configRaw = fs.readFileSync(configPath, 'utf-8');
+  if (!configRaw || !configRaw.trim()) {
+    console.error(`${chalk.red('✕')} config.json is empty or invalid!`);
+    process.exit(1);
+  }
+  const config: Config = JSON.parse(configRaw);
 
   // Lấy tên FCA library từ config
   const fcaName = getFCALibraryName();
@@ -28,7 +36,12 @@ async function start() {
     process.exit(1);
   }
 
-  const appState = JSON.parse(fs.readFileSync(appStatePath, 'utf-8'));
+  const appStateRaw = fs.readFileSync(appStatePath, 'utf-8');
+  if (!appStateRaw || !appStateRaw.trim()) {
+    console.error(`${chalk.red('✕')} appstate.json is empty or invalid!`);
+    process.exit(1);
+  }
+  const appState = JSON.parse(appStateRaw);
 
   // Check if appstate is empty
   if (!appState || appState.length === 0) {

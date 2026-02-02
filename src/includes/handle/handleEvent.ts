@@ -10,7 +10,7 @@ import { createReadStream } from 'fs';
 import * as afkModule from '../../modules/commands/Tiện ích/afk';
 import { checkAutoBan } from './autoBan';
 
-const ALLDL_API = 'https://adidaphat.site/dowall?url=';
+const ALLDL_API = 'https://apidl.ducyuz.com/api/media?url=';
 
 interface MediaItem {
   url: string;
@@ -41,20 +41,20 @@ export class EventHandler {
   constructor(
     private api: API,
     private db: DatabaseManager
-  ) {}
+  ) { }
 
   async handle(event: any): Promise<void> {
     try {
       // Log tất cả events để debug (chỉ log reaction-related events)
       if (event.type && (
-        event.type.includes('reaction') || 
+        event.type.includes('reaction') ||
         event.type.includes('Reaction') ||
         event.reaction ||
         event.messageID && (event.emoji || event.reactionType)
       )) {
         Logger.info(`[EVENT-DEBUG] Event received: type=${event.type}, keys=${Object.keys(event).join(', ')}`);
       }
-      
+
       switch (event.type) {
         case 'message':
           await this.handleMessage(event);
@@ -92,8 +92,8 @@ export class EventHandler {
 
         default:
           // Fallback: Kiểm tra nếu event có reaction thì xử lý
-          if (event.reaction || event.emoji || event.reactionType || 
-              (event.type && event.type.toLowerCase().includes('reaction'))) {
+          if (event.reaction || event.emoji || event.reactionType ||
+            (event.type && event.type.toLowerCase().includes('reaction'))) {
             Logger.info(`[EVENT] Fallback: Detected reaction in event type "${event.type}", handling...`);
             await this.handleReaction(event);
           } else {
@@ -107,6 +107,8 @@ export class EventHandler {
 
   private async handleMessage(event: any): Promise<void> {
     // Xử lý chống cướp box nếu là log message (kiểm tra trước khi skip)
+    // Commented out - chongcuopbox.ts doesn't exist
+    /*
     if (event.logMessageType === "log:unsubscribe") {
       try {
         // Try to import chongcuopbox if it exists
@@ -122,6 +124,7 @@ export class EventHandler {
         Logger.debug(`Chong cuop box error: ${error}`);
       }
     }
+    */
 
     // Xử lý auto set name khi có người tham gia nhóm
     if (event.logMessageType === "log:subscribe") {
@@ -130,6 +133,14 @@ export class EventHandler {
         await handleAutoSetName(this.api, event);
       } catch (error) {
         Logger.debug(`Auto set name error: ${error}`);
+      }
+
+      // Xử lý welcome event - gửi ảnh chào mừng
+      try {
+        const { handleWelcome } = await import('../../modules/event/welcome');
+        await handleWelcome(this.api, event);
+      } catch (error) {
+        Logger.debug(`Welcome event error: ${error}`);
       }
     }
 
@@ -143,7 +154,7 @@ export class EventHandler {
       try {
         // Đếm cho checkloc (theo tuần)
         this.db.incrementMessageCount(event.senderID, event.threadID);
-        
+
         // Đếm cho tuongtac (tổng số tin nhắn)
         const senderName = event.senderName || '';
         this.db.incrementInteractionCount(event.senderID, event.threadID, senderName);
@@ -167,7 +178,7 @@ export class EventHandler {
       if (afkModule.handleEvent) {
         await afkModule.handleEvent(this.api, event, async (userID: string) => {
           const userInfo = await this.api.getUserInfo(userID);
-          return { name: userInfo?.name || 'Unknown' };
+          return { name: ((userInfo as any)?.[userID]?.name) || 'Unknown' };
         });
       }
     } catch (error) {
@@ -200,30 +211,30 @@ export class EventHandler {
     const threadController = new (await import('../controllers/threads')).ThreadController(this.db);
     const thread = await threadController.getThread(event.threadID);
     const prefix = thread?.settings.prefix || config.prefix;
-    
+
     // Check if message doesn't start with prefix but looks like a command
     if (body && !body.startsWith(prefix)) {
       // Check if it's a single word that looks like a command name
       const isSingleWord = !body.includes(' ') && body.length >= 2 && body.length <= 20;
       const looksLikeCommand = /^[a-zA-Z0-9]+$/.test(body);
-      
+
       // Check if this word matches any command name
       if (isSingleWord && looksLikeCommand) {
         const { ThreadController } = await import('../controllers/threads');
         const cmdChecker = new ThreadController(this.db);
         const commandsDir = path.join(process.cwd(), 'src/modules/commands');
-        
+
         try {
           const commandCategories = fs.readdirSync(commandsDir);
           let commandExists = false;
-          
+
           for (const category of commandCategories) {
             const categoryPath = path.join(commandsDir, category);
             const stat = fs.statSync(categoryPath);
-            
+
             if (stat.isDirectory()) {
               const commandFiles = fs.readdirSync(categoryPath);
-              
+
               for (const file of commandFiles) {
                 if (file.endsWith('.ts') || file.endsWith('.js')) {
                   try {
@@ -231,7 +242,7 @@ export class EventHandler {
                     // eslint-disable-next-line @typescript-eslint/no-require-imports
                     const commandModule = require(fullPath);
                     const command = commandModule.default;
-                    
+
                     if (command && typeof command === 'function') {
                       const cmdConfig = command.config as { name?: string };
                       if (cmdConfig?.name && cmdConfig.name.toLowerCase() === body.toLowerCase()) {
@@ -244,11 +255,11 @@ export class EventHandler {
                   }
                 }
               }
-              
+
               if (commandExists) break;
             }
           }
-          
+
           // If command exists but prefix is missing, show prefix
           if (commandExists) {
             try {
@@ -266,7 +277,7 @@ export class EventHandler {
         }
       }
     }
-    
+
     // Check for auto-download (trước khi xử lý command)
     // Nếu tin nhắn có link Facebook/TikTok/YouTube/Instagram, tự động tải
     if (event.body && !event.body.startsWith(prefix)) {
@@ -362,25 +373,25 @@ export class EventHandler {
 
       // Priority: HD video > SD video > Audio only
       let selectedMedia: MediaItem | null = null;
-      
+
       // Try to find HD video first
       selectedMedia = result.medias.find(m => m.quality === 'HD' && m.videoAvailable) || null;
-      
+
       // If no HD, try SD video
       if (!selectedMedia) {
         selectedMedia = result.medias.find(m => m.quality === 'SD' && m.videoAvailable) || null;
       }
-      
+
       // If no video, try any video
       if (!selectedMedia) {
         selectedMedia = result.medias.find(m => m.videoAvailable) || null;
       }
-      
+
       // If still no video, try audio
       if (!selectedMedia) {
         selectedMedia = result.medias.find(m => m.audioAvailable && !m.videoAvailable) || null;
       }
-      
+
       // Last resort: take first available
       if (!selectedMedia) {
         selectedMedia = result.medias[0];
@@ -517,7 +528,7 @@ export class EventHandler {
     Logger.info(`[EVENT] Event type: ${event.type}`);
     Logger.info(`[EVENT] Event keys: ${Object.keys(event).join(', ')}`);
     Logger.info(`[EVENT] Full event: ${JSON.stringify(event, null, 2)}`);
-    
+
     // Gọi function handleReaction từ file riêng
     try {
       const { handleReaction } = await import('./handleReaction');
@@ -530,8 +541,10 @@ export class EventHandler {
 
   private async handleEvent(event: any): Promise<void> {
     Logger.debug(`General event in thread ${event.threadID}`);
-    
+
     // Xử lý chống cướp box cho event_log
+    // Commented out - chongcuopbox.ts doesn't exist
+    /*
     if (event.type === "event_log" || event.logMessageType === "log:unsubscribe") {
       try {
         const { handleChongCuopBox } = await import('../../modules/commands/Nhóm/chongcuopbox');
@@ -540,6 +553,7 @@ export class EventHandler {
         Logger.debug(`Chong cuop box error: ${error}`);
       }
     }
+    */
   }
 
   private async handlePresence(event: any): Promise<void> {

@@ -20,8 +20,18 @@ interface AutoBanConfig {
   spamTimeWindow: number; // Khoảng thời gian (ms) để xem xét spam
   autoBanOnSpam: boolean;
   autoBanOnCurse: boolean;
+  autoBanOnAdminCurse: boolean; // Mới: ban khi chửi admin
   warningBeforeBan: boolean;
   maxWarnings: number;
+}
+
+interface BannedUser {
+  userID: string;
+  userName: string;
+  threadID: string;
+  reason: string;
+  bannedAt: number;
+  bannedBy: string; // 'auto' hoặc admin userID
 }
 
 // Lưu lịch sử tin nhắn theo thread và user
@@ -45,6 +55,33 @@ const curseWords = [
   'bot cặc'
 ];
 
+// Danh sách từ chửi admin
+const adminCurseWords = [
+  'admin ngu',
+  'admin dốt',
+  'admin chết',
+  'admin ngu ngốc',
+  'admin đần',
+  'admin thảo',
+  'fuck admin',
+  'admin điên',
+  'admin điên rồ',
+  'admin chó',
+  'admin lồn',
+  'địt admin',
+  'admin ngáo',
+  'admin cặc',
+  'ad ngu',
+  'ad dốt',
+  'ad chết',
+  'fuck ad',
+  'ad điên',
+  'ad chó',
+  'địt ad',
+  'khánh duy ngu',
+  'kzi ngu'
+];
+
 // Warning count per user per thread
 const warnings = new Map<string, Map<string, number>>();
 
@@ -58,6 +95,7 @@ function getDefaultConfig(): AutoBanConfig {
     spamTimeWindow: 10 * 1000, // Trong 10 giây
     autoBanOnSpam: true,
     autoBanOnCurse: true,
+    autoBanOnAdminCurse: true, // Mới: ban khi chửi admin
     warningBeforeBan: true,
     maxWarnings: 2
   };
@@ -105,11 +143,113 @@ function saveAutoBanConfig(config: AutoBanConfig): void {
 }
 
 /**
+ * Load banned users from ban.json
+ */
+function loadBannedUsers(): BannedUser[] {
+  const banPath = path.join(process.cwd(), 'data', 'ban.json');
+  try {
+    if (fs.existsSync(banPath)) {
+      const raw = fs.readFileSync(banPath, 'utf-8');
+      if (raw.trim()) {
+        const data = JSON.parse(raw);
+        return data.bannedUsers || [];
+      }
+    }
+  } catch (e: any) {
+    Logger.error(`Error loading ban.json: ${e.message}`);
+  }
+  return [];
+}
+
+/**
+ * Save banned users to ban.json
+ */
+function saveBannedUsers(users: BannedUser[]): void {
+  const dataDir = path.join(process.cwd(), 'data');
+  if (!fs.existsSync(dataDir)) {
+    fs.mkdirSync(dataDir, { recursive: true });
+  }
+  const banPath = path.join(dataDir, 'ban.json');
+  fs.writeFileSync(banPath, JSON.stringify({ bannedUsers: users }, null, 2));
+}
+
+/**
+ * Add user to ban list
+ */
+export function addToBanList(userID: string, userName: string, threadID: string, reason: string, bannedBy: string = 'auto'): void {
+  const bannedUsers = loadBannedUsers();
+
+  // Check if already banned in this thread
+  const existing = bannedUsers.find(u => u.userID === userID && u.threadID === threadID);
+  if (existing) {
+    return; // Already banned
+  }
+
+  bannedUsers.push({
+    userID,
+    userName,
+    threadID,
+    reason,
+    bannedAt: Date.now(),
+    bannedBy
+  });
+
+  saveBannedUsers(bannedUsers);
+}
+
+/**
+ * Remove user from ban list
+ */
+export function removeFromBanList(userID: string, threadID: string): boolean {
+  const bannedUsers = loadBannedUsers();
+  const filtered = bannedUsers.filter(u => !(u.userID === userID && u.threadID === threadID));
+
+  if (filtered.length === bannedUsers.length) {
+    return false; // User not found
+  }
+
+  saveBannedUsers(filtered);
+  return true;
+}
+
+/**
+ * Check if user is banned
+ */
+export function isUserBanned(userID: string, threadID: string): boolean {
+  const bannedUsers = loadBannedUsers();
+  return bannedUsers.some(u => u.userID === userID && u.threadID === threadID);
+}
+
+/**
+ * Get all banned users in a thread
+ */
+export function getBannedUsersInThread(threadID: string): BannedUser[] {
+  const bannedUsers = loadBannedUsers();
+  return bannedUsers.filter(u => u.threadID === threadID);
+}
+
+/**
+ * Get ban info for a user
+ */
+export function getBanInfo(userID: string, threadID: string): BannedUser | null {
+  const bannedUsers = loadBannedUsers();
+  return bannedUsers.find(u => u.userID === userID && u.threadID === threadID) || null;
+}
+
+/**
  * Check if message contains curse words
  */
 function containsCurseWord(message: string): boolean {
   const lowerMessage = message.toLowerCase().trim();
   return curseWords.some(word => lowerMessage.includes(word.toLowerCase()));
+}
+
+/**
+ * Check if message contains admin curse words
+ */
+function containsAdminCurseWord(message: string): boolean {
+  const lowerMessage = message.toLowerCase().trim();
+  return adminCurseWords.some(word => lowerMessage.includes(word.toLowerCase()));
 }
 
 /**
@@ -119,25 +259,25 @@ function isSpamming(userID: string, threadID: string, config: AutoBanConfig): bo
   if (!messageHistory.has(threadID)) {
     messageHistory.set(threadID, new Map());
   }
-  
+
   const threadHistory = messageHistory.get(threadID)!;
   if (!threadHistory.has(userID)) {
     threadHistory.set(userID, { userID, messages: [] });
   }
-  
+
   const userHistory = threadHistory.get(userID)!;
   const now = Date.now();
-  
+
   // Lọc tin nhắn trong khoảng thời gian
   userHistory.messages = userHistory.messages.filter(
     msg => now - msg.timestamp < config.spamTimeWindow
   );
-  
+
   // Kiểm tra nếu vượt ngưỡng
   if (userHistory.messages.length >= config.spamThreshold) {
     return true;
   }
-  
+
   return false;
 }
 
@@ -148,18 +288,18 @@ function addMessageToHistory(userID: string, threadID: string, content: string):
   if (!messageHistory.has(threadID)) {
     messageHistory.set(threadID, new Map());
   }
-  
+
   const threadHistory = messageHistory.get(threadID)!;
   if (!threadHistory.has(userID)) {
     threadHistory.set(userID, { userID, messages: [] });
   }
-  
+
   const userHistory = threadHistory.get(userID)!;
   userHistory.messages.push({
     content,
     timestamp: Date.now()
   });
-  
+
   // Giữ tối đa 20 tin nhắn gần nhất
   if (userHistory.messages.length > 20) {
     userHistory.messages = userHistory.messages.slice(-20);
@@ -209,9 +349,10 @@ async function autoBanUser(
   reason: string
 ): Promise<void> {
   try {
+    // Lưu vào database (giữ nguyên logic cũ)
     const threadController = new ThreadController(db);
     await threadController.addBannedUser(threadID, userID);
-    
+
     // Lấy tên người dùng
     let userName = userID;
     try {
@@ -220,12 +361,15 @@ async function autoBanUser(
     } catch (e) {
       // Ignore
     }
-    
+
+    // Lưu vào ban.json
+    addToBanList(userID, userName, threadID, reason, 'auto');
+
     await api.sendMessage(
       `🚫 Đã tự động ban ${userName}!\n📝 Lý do: ${reason}`,
       threadID
     );
-    
+
     Logger.warn(`Auto-banned user ${userID} in thread ${threadID}: ${reason}`);
   } catch (error: any) {
     Logger.error(`Error auto-banning user: ${error.message}`);
@@ -242,20 +386,20 @@ export async function checkAutoBan(
 ): Promise<boolean> {
   try {
     const { senderID, threadID, body } = event;
-    
+
     // Skip if no message body
     if (!body || !body.trim()) {
       return false;
     }
-    
+
     // Load config
     const config = loadAutoBanConfig();
-    
+
     // Skip if disabled
     if (!config.enabled) {
       return false;
     }
-    
+
     // Check if user is admin (skip ban for admin)
     const configPath = path.join(process.cwd(), 'config.json');
     try {
@@ -267,24 +411,24 @@ export async function checkAutoBan(
       Logger.error(`Error reading config.json in checkAutoBan: ${error.message}`);
       // Continue with ban check if config read fails
     }
-    
+
     // Check if user is already banned
     const threadController = new ThreadController(db);
     const isBanned = await threadController.isUserBanned(threadID, senderID);
     if (isBanned) {
       return false;
     }
-    
+
     const messageContent = body.trim();
     let shouldBan = false;
     let banReason = '';
-    
+
     // Check for curse words
     if (config.autoBanOnCurse && containsCurseWord(messageContent)) {
       if (config.warningBeforeBan) {
         const warningCount = incrementWarning(senderID, threadID);
         const maxWarnings = config.maxWarnings || 2;
-        
+
         if (warningCount >= maxWarnings) {
           shouldBan = true;
           banReason = 'Chửi bot';
@@ -307,16 +451,45 @@ export async function checkAutoBan(
         banReason = 'Chửi bot';
       }
     }
-    
+
+    // Check for admin curse words (chửi admin)
+    if (!shouldBan && config.autoBanOnAdminCurse && containsAdminCurseWord(messageContent)) {
+      if (config.warningBeforeBan) {
+        const warningCount = incrementWarning(senderID, threadID);
+        const maxWarnings = config.maxWarnings || 2;
+
+        if (warningCount >= maxWarnings) {
+          shouldBan = true;
+          banReason = 'Chửi admin';
+          clearWarnings(senderID, threadID);
+        } else {
+          try {
+            const userInfo = await api.getUserInfo(senderID);
+            const userName = (userInfo as any)[senderID]?.name || senderID;
+            await api.sendMessage(
+              `⚠️ Cảnh báo ${warningCount}/${maxWarnings}: ${userName}, không được chửi admin!`,
+              threadID
+            );
+          } catch (e) {
+            // Ignore
+          }
+          return false;
+        }
+      } else {
+        shouldBan = true;
+        banReason = 'Chửi admin';
+      }
+    }
+
     // Check for spam
     if (!shouldBan && config.autoBanOnSpam) {
       addMessageToHistory(senderID, threadID, messageContent);
-      
+
       if (isSpamming(senderID, threadID, config)) {
         if (config.warningBeforeBan) {
           const warningCount = incrementWarning(senderID, threadID);
           const maxWarnings = config.maxWarnings || 2;
-          
+
           if (warningCount >= maxWarnings) {
             shouldBan = true;
             banReason = 'Spam';
@@ -351,13 +524,13 @@ export async function checkAutoBan(
       // Add to history even if not checking spam (for future checks)
       addMessageToHistory(senderID, threadID, messageContent);
     }
-    
+
     // Ban user if needed
     if (shouldBan) {
       await autoBanUser(api, db, senderID, threadID, banReason);
       return true;
     }
-    
+
     return false;
   } catch (error: any) {
     Logger.error(`Error in checkAutoBan: ${error.message}`);

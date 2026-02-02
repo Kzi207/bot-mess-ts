@@ -44,8 +44,9 @@ if (!fs.existsSync(dataPath)) {
 
 function readData(): AutoSetNameData[] {
   try {
-    const data = fs.readFileSync(dataPath, 'utf-8');
-    return JSON.parse(data) || [];
+    if (!fs.existsSync(dataPath)) return [];
+    const raw = fs.readFileSync(dataPath, 'utf-8');
+    return raw && raw.trim() ? JSON.parse(raw) : [];
   } catch (error) {
     return [];
   }

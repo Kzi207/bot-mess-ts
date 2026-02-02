@@ -1104,8 +1104,7 @@ export async function handleSu(
     try {
       if (fs.existsSync(configPath)) {
         const raw = fs.readFileSync(configPath, 'utf-8');
-        // Validate JSON before parsing
-        if (raw.trim()) {
+        if (raw && raw.trim()) {
           const ConfigModule = JSON.parse(raw);
           prefix = ConfigModule.prefix || '!';
         }

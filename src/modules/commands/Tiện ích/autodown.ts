@@ -6,7 +6,7 @@ import path from 'path';
 import { createReadStream } from 'fs';
 import { Logger } from '../../../utils';
 
-const ALLDL_API = 'https://adidaphat.site/dowall?url=';
+const ALLDL_API = 'https://apidl.ducyuz.com/api/media?url=';
 
 interface MediaItem {
   url: string;
